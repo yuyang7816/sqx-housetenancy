@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "summary": {
+    "p0": 2,
+    "p1": 5,
+    "p2": 4,
+    "total": 11,
+    "open": 11
+  },
+  "p0Summary": "数据中心 home.vue 未按 yanglao-admin-v1 落地 hero+KPI四列+双列明细；全部 40+ 列表页未套 hero→筛选白卡→表格白卡骨架（零页面引用 nf-list-page/nf-page-hero 等类）。",
+  "overallVerdict": "不通过",
+  "buildResult": {
+    "command": "npm run build",
+    "passed": true,
+    "timestamp": "2026-07-27T21:47:27+08:00"
+  },
+  "passedChecks": [
+    "Brand token #d1fff7 全局对齐",
+    "Shell 白顶栏/白侧栏/选中条/user-pill/Logo/collapse 结构",
+    "登录页现代分屏 + 功能零回归 + 实心 Brand 提交钮",
+    "site-wrapper primary 透明底策略",
+    "element-ui icon.css 在自定义主题之后",
+    "npm run build exit 0"
+  ],
+  "failedChecks": [
+    "home.vue 数据中心配方布局",
+    "列表页 hero→筛→表骨架",
+    "计划文档进度与代码一致",
+    "功能零回归手动走查"
+  ],
+  "todos": [
+    {
+      "id": "todo-1",
+      "priority": "P0",
+      "layer": "admin",
+      "role": "developer",
+      "text": "重写 src/views/common/home.vue 为 hero + 筛选白卡 | KPI 四列 | 双列明细格（接口/字段不动）",
+      "done": false
+    },
+    {
+      "id": "todo-2",
+      "priority": "P0",
+      "layer": "admin",
+      "role": "designer",
+      "text": "代表列表页 userList.vue、financeList.vue、autonym.vue 套 nf-page-hero → nf-filter-card → nf-table-card 骨架",
+      "done": false
+    },
+    {
+      "id": "todo-3",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "pm",
+      "text": "同步更新 docs/plans/admin-ui-upgrade-plan.md §2/§6 状态（Shell/登录已改，home/列表未改）",
+      "done": false
+    },
+    {
+      "id": "todo-4",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "tester",
+      "text": "手动回归：登录、侧栏 collapse、home 数据加载、userList 查询分页（需 API http://localhost:8080）",
+      "done": false
+    },
+    {
+      "id": "todo-5",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "developer",
+      "text": "评估 main-content.vue 外层 el-card 与列表 nf-table-card 双边框问题",
+      "done": false
+    },
+    {
+      "id": "todo-6",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "developer",
+      "text": "清理 _base.scss 遗留 dark 侧栏样式与 nf-scaffold-shell.css 双轨冲突",
+      "done": false
+    },
+    {
+      "id": "todo-7",
+      "priority": "P1",
+      "layer": "admin",
+      "role": "ops",
+      "text": "批量改造 §6.3 其余列表页（复制代表页模板，不动 script 业务逻辑）",
+      "done": false
+    },
+    {
+      "id": "todo-8",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "designer",
+      "text": "轻量适配 404.vue PageBg + Brand 点缀",
+      "done": false
+    },
+    {
+      "id": "todo-9",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "designer",
+      "text": "复核 BrandDeep 在 KPI/链接上的对比度，必要时数字改用 nf-text-primary",
+      "done": false
+    },
+    {
+      "id": "todo-10",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "ai-engineer",
+      "text": "补充 docs/dev-environment.md Node 版本实测值；任务 prompt 与实际 Vue2+ElementUI 栈对齐",
+      "done": false
+    },
+    {
+      "id": "todo-11",
+      "priority": "P2",
+      "layer": "admin",
+      "role": "pm",
+      "text": "详情/表单页 Phase 6 外层 PageBg + 白卡（低优先级）",
+      "done": false
+    }
+  ],
+  "roleFeedback": [
+    {
+      "role": "designer",
+      "verdict": "有风险",
+      "issues": [
+        "P0: 数据中心与全部列表页视觉层级仍属旧版，与 yanglao-admin-v1 不一致",
+        "P1: 首页 KPI 区 .box padding 44px 间距过松",
+        "P2: Brand #d1fff7 极浅，KPI 数字 BrandDeep 对比度偏低"
+      ],
+      "suggestions": [
+        "按配方重写 home.vue 顶区 hero + KPI 四列 + 双列明细",
+        "3 个代表列表页套 nf 骨架后批量复制",
+        "统一 tab 与内容区间距"
+      ]
+    },
+    {
+      "role": "pm",
+      "verdict": "不通过",
+      "issues": [
+        "P0: Phase 4 数据中心与 Phase 5 列表骨架实质未交付",
+        "P1: admin-ui-upgrade-plan.md 进度表与代码严重脱节",
+        "P2: Phase 6 详情/404 未启动"
+      ],
+      "suggestions": [
+        "更新计划文档 U2/U3/登录已完成状态",
+        "完成 P0 首页与代表列表后再声明完成",
+        "补充手动验收清单"
+      ]
+    },
+    {
+      "role": "ops",
+      "verdict": "有风险",
+      "issues": [
+        "P1: 高频列表页仍为旧 UI，筛选与表格混在同一 tab",
+        "P2: 首页无法一眼区分 KPI 与明细"
+      ],
+      "suggestions": [
+        "优先改造 userList、financeList、autonym",
+        "home KPI 四列固定首屏"
+      ]
+    },
+    {
+      "role": "tester",
+      "verdict": "有风险",
+      "issues": [
+        "P0: home 布局与列表 hero 骨架配方合规用例失败",
+        "P1: 无功能回归记录",
+        "P2: admin-list-checklist 未验证"
+      ],
+      "suggestions": [
+        "建立最小回归用例并记录结果",
+        "P0 改完后对照配方 checklist",
+        "列表批量改完后全量 spot check"
+      ]
+    },
+    {
+      "role": "developer",
+      "verdict": "有风险",
+      "issues": [
+        "P0: nf-scaffold-shell.css 列表类零 Vue 引用",
+        "P1: _base.scss 与 nf-shell 双轨、main-content el-card 双边框风险",
+        "P2: 任务描述 Vue3 与实际 Vue2 不符"
+      ],
+      "suggestions": [
+        "落地 home + 代表列表 template/style",
+        "合并 legacy dark 侧栏规则",
+        "评估去 main-content el-card"
+      ]
+    },
+    {
+      "role": "ai-engineer",
+      "verdict": "有风险",
+      "issues": [
+        "P1: 计划写已改 0 导致 Agent 误判",
+        "P1: 缺 nf-page-hero grep 自动化门禁",
+        "P2: prompt 技术栈与实际不符"
+      ],
+      "suggestions": [
+        "每阶段强制更新计划状态",
+        "质检增加 nf-page-hero 计数门禁",
+        "dev-environment 填写 Node 版本"
+      ]
+    },
+    {
+      "role": "analyst",
+      "verdict": "不通过",
+      "issues": [
+        "P0: 数据中心与列表骨架两项硬性要求未满足",
+        "P1: 计划 §2 现状扫描仍为改造前描述",
+        "P2: 登录 B1 分屏符合附录 A"
+      ],
+      "suggestions": [
+        "刷新计划 §2/§6 与仓库一致",
+        "明确剩余 1 首页 + 40+ 列表工作量",
+        "二次核验 9 项清单"
+      ]
+    }
+  ]
+}

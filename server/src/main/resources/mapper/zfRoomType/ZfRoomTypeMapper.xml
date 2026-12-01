@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sqx.modules.zfRoomType.dao.ZfRoomTypeDao">
+
+    <select id="getDataById" resultType="com.sqx.modules.zfRoomType.vo.ZfRoomTypeVo">
+        select z.*,
+               IF((SELECT COUNT(0) FROM sc_follow f WHERE f.user_id = #{userId} AND z.type_id = f.type_id) > 0, 1,
+                  0)                                                                          AS isFollow,
+               u.zf_user_name                                                                    as userName,
+               u.zf_phone as phone,
+               u.avatar,
+               u.zf_wx_code as zfWxCode,
+               u.zf_describe as zfDescribe,
+               (select count(*) FROM sc_browse c where c.type_id = z.type_id) as browseCount,
+               (select enterprise_name FROM user_certification c where c.user_id = z.user_id) as enterpriseName
+        from zf_room_type z,
+             tb_user u
+        where u.user_id = z.user_id
+          and z.type_id = #{typeId}
+    </select>
+    <select id="getRoomTypeList" resultType="com.sqx.modules.zfRoomType.vo.ZfRoomTypeVo">
+        select * from
+        ( select z.*,
+        u.zf_user_name as userName,
+        u.zf_phone as phone,u.avatar,
+        u.zf_wx_code as zfWxCode,
+        u.zf_describe as zfDescribe,
+        <if test="zfRoomTypeVo.searchLng!=null and zfRoomTypeVo.searchLat!=null">
+            (st_distance (point (z.lng,z.lat),point(#{zfRoomTypeVo.searchLng},#{zfRoomTypeVo.searchLat}) ) *111195) as
+            distance,
+        </if>
+        (select count(*) FROM sc_browse c where c.type_id = z.type_id) as browseCount,
+        (select enterprise_name FROM user_certification c where c.user_id = z.user_id) as enterpriseName
+        from
+        zf_room_type z,
+        tb_user u
+        where u.user_id = z.user_id
+        <if test="zfRoomTypeVo.phone!=null and zfRoomTypeVo.phone!=''">
+            and u.zf_phone like concat("%",#{zfRoomTypeVo.phone},"%")
+        </if>
+        <if test="zfRoomTypeVo.userName!=null and zfRoomTypeVo.userName!=''">
+            and u.zf_user_name like concat("%",#{zfRoomTypeVo.userName},"%")
+        </if>
+        <if test="zfRoomTypeVo.userId!=null">
+            and z.user_id = #{zfRoomTypeVo.userId}
+        </if>
+
+        <if test="zfRoomTypeVo.isEnable!=null">
+            and z.is_enable = #{zfRoomTypeVo.isEnable}
+        </if>
+        <if test="zfRoomTypeVo.status!=null">
+            and z.status = #{zfRoomTypeVo.status}
+        </if>
+        <if test="zfRoomTypeVo.dataType!=null">
+            and z.data_type = #{zfRoomTypeVo.dataType}
+        </if>
+        <if test="zfRoomTypeVo.userType!=null">
+            and z.user_type = #{zfRoomTypeVo.userType}
+        </if>
+        <if test="zfRoomTypeVo.bedroomFacilities!=null and zfRoomTypeVo.bedroomFacilities!=''">
+            and z.bedroom_facilities REGEXP replace(#{zfRoomTypeVo.bedroomFacilities}, ',', '|')
+        </if>
+        <if test="zfRoomTypeVo.floors!=null and zfRoomTypeVo.floors!=''">
+            and z.floor REGEXP replace(#{zfRoomTypeVo.floors}, ',', '|')
+        </if>
+        <if test="zfRoomTypeVo.payWay!=null and zfRoomTypeVo.payWay!=''">
+            and z.pay_way REGEXP replace(#{zfRoomTypeVo.payWay}, ',', '|')
+        </if>
+        <if test="zfRoomTypeVo.commonFacilities!=null and zfRoomTypeVo.commonFacilities!=''">
+            and z.common_facilities REGEXP replace(#{zfRoomTypeVo.commonFacilities}, ',', '|')
+        </if>
+        <if test="zfRoomTypeVo.title!=null and zfRoomTypeVo.title!=''">
+            and z.title like concat("%",#{zfRoomTypeVo.title},"%")
+        </if>
+        <if test="zfRoomTypeVo.metro!=null and zfRoomTypeVo.metro!=''">
+            and z.metro like concat("%",#{zfRoomTypeVo.metro},"%")
+        </if>
+        <if test="zfRoomTypeVo.province!=null and zfRoomTypeVo.province!=''">
+            and z.province like concat("%",#{zfRoomTypeVo.province},"%")
+        </if>
+        <if test="zfRoomTypeVo.city!=null and zfRoomTypeVo.city!=''">
+            and (z.city like concat("%",#{zfRoomTypeVo.city},"%") or z.province like concat("%",#{zfRoomTypeVo.province},"%"))
+        </if>
+        <if test="zfRoomTypeVo.district!=null and zfRoomTypeVo.district!=''">
+            and z.district like concat("%",#{zfRoomTypeVo.district},"%")
+        </if>
+        <if test="zfRoomTypeVo.street!=null and zfRoomTypeVo.street!=''">
+            and z.street like concat("%",#{zfRoomTypeVo.street},"%")
+        </if>
+        <if test="zfRoomTypeVo.minMoney!=0 and zfRoomTypeVo.minMoney!=null">
+            and z.money &gt;= #{zfRoomTypeVo.minMoney}
+        </if>
+        <if test="zfRoomTypeVo.maxMoney!=0 and zfRoomTypeVo.maxMoney!=null">
+            and z.money &lt;= #{zfRoomTypeVo.maxMoney}
+        </if>
+        <if test="zfRoomTypeVo.isRecommend!=null and zfRoomTypeVo.isRecommend==1">
+            and z.is_recommend= #{zfRoomTypeVo.isRecommend}
+        </if>
+        <if test="zfRoomTypeVo.minBedroomCount!=0 and zfRoomTypeVo.minBedroomCount!=null">
+            and z.bedroom_count &gt;= #{zfRoomTypeVo.minBedroomCount}
+        </if>
+        <if test="zfRoomTypeVo.maxBedroomCount!=0 and zfRoomTypeVo.maxBedroomCount!=null">
+            and z.bedroom_count &lt;= #{zfRoomTypeVo.maxBedroomCount}
+        </if>
+        ) t1
+        <where>
+            <if test="zfRoomTypeVo.maxDistance!=null">
+                and t1.distance &lt; #{zfRoomTypeVo.maxDistance}
+            </if>
+        </where>
+        order by
+        <if test="zfRoomTypeVo.isRecommend==1">
+            t1.is_recommend desc,
+        </if>
+        t1.create_time desc
+    </select>
+
+</mapper>
